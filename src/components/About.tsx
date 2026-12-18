@@ -40,26 +40,21 @@ const About = () => {
                         className="text-[14px] leading-7 tracking-tight max-w-[65ch]"
                         style={{ color: "var(--color-text-secondary)" }}
                     >
-                        I enrolled in AI &amp; ML and actually liked it —
-                        systems, logic, building things that work.
-                        But somewhere along the way I got obsessed
-                        with how things look and feel, not just how
-                        they function. So I learned design. Now I do
-                        both — and that's the part most developers
-                        can't say.
+                        I started with coding. I liked building things and figuring out how they work. But over time, I became just as interested in how things look and feel. So I learned design too.
                     </p>
 
                     <p
                         className="text-[14px] leading-7 tracking-tight max-w-[65ch]"
                         style={{ color: "var(--color-text-secondary)" }}
                     >
-                        I don't just build websites and disappear. I
-                        take your brief, design it from scratch,
-                        obsess over the details, and hand you
-                        something that actually represents your
-                        business. Every pixel, interaction, and line
-                        of code has someone accountable for it —
-                        unfortunately for me, that's usually me.
+                        Now I do both design and development. I don't just want a website to work well. I want it to look good, feel right, and represent the business properly.
+                    </p>
+
+                    <p
+                        className="text-[14px] leading-7 tracking-tight max-w-[65ch]"
+                        style={{ color: "var(--color-text-secondary)" }}
+                    >
+                        I take the time to understand what you need, design the website from scratch, and pay attention to the small details. From the layout and fonts to the animations and code, I care about every part of what I build.
                     </p>
                 </motion.div>
             </motion.div>

@@ -15,16 +15,16 @@ export const metadata: Metadata = {
   authors: [{ name: "Ganesh Dandu" }],
   robots: "index, follow",
   alternates: {
-    canonical: "https://ganeshdandu.com",
+    canonical: "https://ganeshx.in",
   },
   openGraph: {
     type: "website",
-    url: "https://ganeshdandu.com",
+    url: "https://ganeshx.in",
     title: "Ganesh Dandu — Web Designer & Developer",
     description: "Freelance Web Designer & Developer crafting minimal, high-performance websites.",
     images: [
       {
-        url: "https://ganeshdandu.com/og-image.jpg",
+        url: "https://ganeshx.in/og-image.jpg",
       },
     ],
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ganesh Dandu — Web Designer & Developer",
     description: "Freelance Web Designer & Developer crafting minimal, high-performance websites.",
-    images: ["https://ganeshdandu.com/og-image.jpg"],
+    images: ["https://ganeshx.in/og-image.jpg"],
   },
 };
 

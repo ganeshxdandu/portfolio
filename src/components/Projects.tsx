@@ -1,17 +1,17 @@
 import { motion } from "motion/react";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 
-import Project1 from "../assets/project-1.png";
+import Project1 from "../assets/project-1.svg";
 import Project2 from "../assets/project-2.png";
 import Project3 from "../assets/project-3.png";
 import Project4 from "../assets/project-4.png";
 
 const projects = [
     {
-        name: "Mercedes Esthetica",
-        description: "Premium Skincare Clinic · Hyderabad",
+        name: "Aesthello Clinic",
+        description: "Premium Skincare Clinic · Mumbai",
         image: Project1,
-        link: "https://mercedes-esthetica.vercel.app/",
+        link: "https://aesthello.vercel.app/",
     },
     {
         name: "Skinthority",

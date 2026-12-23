@@ -12,7 +12,7 @@
   --color-text-primary:   #262626;
   --color-text-secondary: #4D4D4D;
   --color-text-muted:     #666666;
-  --color-text-subtle:    #999999;
+  --color-text-subtle:    #737373;
   --color-text-faint:     #BDBDBD;
 
   --color-border:     #ECECEC;
@@ -40,8 +40,8 @@ html.dark {
 
   --color-text-primary:   #EFEFEF;
   --color-text-secondary: #A8A8A8;
-  --color-text-muted:     #777777;
-  --color-text-subtle:    #555555;
+  --color-text-muted:     #848484;
+  --color-text-subtle:    #737373;
   --color-text-faint:     #444444;
 
   --color-border:     #2A2A2A;
@@ -60,20 +60,38 @@ html, body {
   color: var(--color-text-primary);
   scroll-behavior: smooth;
   transition: background-color 700ms ease-in-out;
+  overflow-x: clip;
 }
 
-nav {
+header {
   transition:
     background-color 700ms ease-in-out,
     border-color     700ms ease-in-out;
 }
 
+/* Accessible focus indicator */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto;
+    transition: none;
+  }
+
+  header {
+    transition: none;
+  }
+
+  .fade-text {
+    animation: none;
+  }
+}
+
 /* ─── Theme transition overlay ───────────────────────────────────── */
-/*
-  Sits at z-index 9999. Fades to fully opaque (matching current bg),
-  theme flips while hidden, then fades out revealing the new theme.
-  Animated entirely by WAAPI in App.jsx — no CSS transition needed.
-*/
 #theme-overlay {
   position: fixed;
   inset: 0;
@@ -90,6 +108,46 @@ nav {
 
 .fade-text { animation: fadeText 0.4s ease; }
 
+/* ─── Tech Stack Marquee ─────────────────────────────────────────── */
+
+@keyframes techMarquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.tech-marquee-viewport {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: techMarquee 32s linear infinite;
+}
+
+.tech-marquee-viewport:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-viewport {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .tech-marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    row-gap: 1rem;
+  }
+
+  .tech-marquee-duplicate {
+    display: none;
+  }
+}
+
 /* ─── Print Styles for Onboarding Document ────────────────────────── */
 
 @media print {
@@ -103,6 +161,7 @@ nav {
 
   /* Hide non-print UI items */
   #theme-overlay,
+  header,
   nav,
   .no-print,
   button {

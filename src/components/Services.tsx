@@ -1,81 +1,66 @@
 import { motion } from "motion/react";
-
-const services = [
-    {
-        number: "01",
-        title: "Web Design",
-        description:
-            "I design websites from scratch in Figma — no templates, no shortcuts. Every layout and component is built around your business, not a framework.",
-    },
-    {
-        number: "02",
-        title: "Web Development",
-        description:
-            "I build it clean, fast, and responsive — no bloat, no shortcuts. Every line of code is written to match the design exactly.",
-    },
-];
+import { services } from "../data/services";
 
 const Services = () => {
     return (
-        <section className="w-full">
-            <div className="max-w-150 mx-auto py-12 px-5 lg:px-0">
-
+        <section id="services" className="w-full scroll-mt-24">
+            <div className="max-w-[680px] mx-auto py-12 px-5 lg:px-0">
                 {/* Heading */}
                 <motion.div
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={{ opacity: 0, x: -8 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.5 }}
                     className="flex items-center gap-3 mb-8"
                 >
                     <div
                         className="h-5 w-px"
                         style={{ backgroundColor: "var(--color-border-md)" }}
+                        aria-hidden="true"
                     />
                     <h2
-                        className="text-2xl tracking-tighter"
+                        className="text-[26px] sm:text-[28px] leading-tight tracking-tighter"
                         style={{ color: "var(--color-text-primary)" }}
                     >
                         What I Do
                     </h2>
                 </motion.div>
 
-                {/* Services */}
-                <div className="space-y-12">
+                {/* Capabilities */}
+                <div className="space-y-10">
                     {services.map((service, index) => (
                         <motion.div
                             key={service.title}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 16 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, amount: "some" }}
                             transition={{
-                                duration: 0.6,
-                                delay: index * 0.1,
+                                duration: 0.55,
+                                delay: index * 0.08,
                                 ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="grid grid-cols-[36px_1fr] gap-x-4"
+                            className="grid grid-cols-[40px_1fr] gap-x-4"
                         >
                             {/* Number */}
                             <span
-                                className="text-[12px] tracking-tight pt-[5px]"
-                                style={{ color: "var(--color-text-faint)" }}
+                                className="text-[13px] tracking-tight pt-[6px] tabular-nums"
+                                style={{ color: "var(--color-text-muted)" }}
+                                aria-hidden="true"
                             >
                                 {service.number}
                             </span>
 
                             {/* Content */}
                             <div>
-                                <motion.h3
-                                    whileHover={{ opacity: 0.75 }}
-                                    transition={{ duration: 0.2 }}
-                                    className="text-[18px] sm:text-[20px] tracking-tight mb-3"
+                                <h3
+                                    className="text-[20px] sm:text-[22px] leading-snug tracking-tight mb-2.5"
                                     style={{ color: "var(--color-text-primary)" }}
                                 >
                                     {service.title}
-                                </motion.h3>
+                                </h3>
 
                                 <p
-                                    className="text-[14px] leading-7 tracking-tight max-w-[60ch]"
+                                    className="text-[16px] leading-[1.7] tracking-tight max-w-[60ch]"
                                     style={{ color: "var(--color-text-secondary)" }}
                                 >
                                     {service.description}

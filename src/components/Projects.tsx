@@ -1,57 +1,26 @@
 import { motion } from "motion/react";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
-
-import Project1 from "../assets/project-1.svg";
-import Project2 from "../assets/project-2.png";
-import Project3 from "../assets/project-3.png";
-import Project4 from "../assets/project-4.png";
-
-const projects = [
-    {
-        name: "Aesthello Clinic",
-        description: "Premium Skincare Clinic · Mumbai",
-        image: Project1,
-        link: "https://aesthello.vercel.app/",
-    },
-    {
-        name: "Skinthority",
-        description: "Aesthetic Academy · Ludhiana",
-        image: Project2,
-        link: "https://skinthority.vercel.app/",
-    },
-    {
-        name: "Innovative Cure",
-        description: "Premium Skincare Clinic · Kolkata",
-        image: Project3,
-        link: "https://innovative-cure.vercel.app/",
-    },
-    {
-        name: "3Sixty Studio",
-        description: "Ladies Salon & Aesthetics · Kolkata",
-        image: Project4,
-        link: "https://3sixty.vercel.app/",
-    },
-];
+import { projects } from "../data/projects";
 
 const Projects = () => {
     return (
-        <section id="projects" className="w-full scroll-mt-24">
-            <div className="max-w-150 mx-auto py-12 px-5 lg:px-0">
-
+        <section id="work" className="w-full scroll-mt-24">
+            <div className="max-w-[680px] mx-auto py-12 px-5 lg:px-0">
                 {/* Heading */}
                 <motion.div
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={{ opacity: 0, x: -8 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.5 }}
                     className="flex items-center gap-3 mb-2"
                 >
                     <div
                         className="h-5 w-px"
                         style={{ backgroundColor: "var(--color-border-md)" }}
+                        aria-hidden="true"
                     />
                     <h2
-                        className="text-2xl tracking-tighter"
+                        className="text-[26px] sm:text-[28px] leading-tight tracking-tighter"
                         style={{ color: "var(--color-text-primary)" }}
                     >
                         Selected Work
@@ -60,75 +29,142 @@ const Projects = () => {
 
                 {/* Projects */}
                 <div>
-                    {projects.map((project, index) => (
-                        <motion.div
-                            key={project.name}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: index * 0.08 }}
-                            className="py-10 border-b"
-                            style={{ borderColor: "var(--color-border)" }}
-                        >
-                            <div
-                                className={`
-                                    flex flex-col lg:flex-row gap-8 lg:gap-10
-                                    ${index % 2 !== 0 ? "lg:flex-row-reverse" : ""}
-                                `}
+                    {projects.map((project, index) => {
+                        const isReversed = index % 2 !== 0;
+
+                        return (
+                            <motion.article
+                                key={project.id}
+                                initial={{ opacity: 0, y: 16 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: "some" }}
+                                transition={{ duration: 0.55, delay: index * 0.06 }}
+                                className={`py-10 ${index < projects.length - 1 ? "border-b" : ""}`}
+                                style={{ borderColor: "var(--color-border)" }}
                             >
-                                {/* Image */}
-                                <a
-                                    href={project.link}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="block w-full lg:w-[65%] overflow-hidden rounded-md"
+                                <div
+                                    className={`grid grid-cols-1 gap-6 md:gap-8 items-center ${
+                                        isReversed
+                                            ? "md:grid-cols-[1fr_1.15fr]"
+                                            : "md:grid-cols-[1.15fr_1fr]"
+                                    }`}
                                 >
-                                    <motion.img
-                                        src={(project.image as any).src || project.image}
-                                        alt={project.name}
-                                        whileHover={{ scale: 1.02 }}
-                                        transition={{ duration: 0.4 }}
-                                        className="w-full h-auto object-cover"
-                                    />
-                                </a>
-
-                                {/* Content */}
-                                <div className="w-full lg:w-[35%] flex flex-col justify-between self-stretch py-2">
-                                    <div>
-                                        <h3
-                                            className="text-[18px] sm:text-[20px] tracking-tight font-normal leading-none mb-1.5"
-                                            style={{ color: "var(--color-text-primary)" }}
-                                        >
-                                            {project.name}
-                                        </h3>
-
-                                        <p
-                                            className="text-[13px] tracking-tight leading-5 font-light"
-                                            style={{ color: "var(--color-text-muted)" }}
-                                        >
-                                            {project.description}
-                                        </p>
-                                    </div>
-
+                                    {/* Website Preview (always first on mobile, uniform padding on all sides) */}
                                     <a
-                                        href={project.link}
+                                        href={project.liveUrl}
                                         target="_blank"
-                                        rel="noreferrer"
-                                        className="flex items-center gap-1 w-max text-[14px] tracking-tight font-light mt-8 lg:mt-0"
-                                        style={{ color: "var(--color-text-primary)" }}
+                                        rel="noopener noreferrer"
+                                        aria-label={`Visit ${project.title} website`}
+                                        className={`group block w-full rounded-md overflow-hidden p-4 sm:p-5 ${
+                                            isReversed ? "md:order-2" : "md:order-1"
+                                        }`}
+                                        style={{ backgroundColor: project.backgroundColor }}
                                     >
-                                        Live Link
-                                        <motion.div
-                                            whileHover={{ x: 2, y: -2 }}
-                                            transition={{ duration: 0.2 }}
-                                        >
-                                            <ArrowUpRightIcon size={14} />
-                                        </motion.div>
+                                        {project.image ? (
+                                            <div className="w-full aspect-[5/3] overflow-hidden rounded-[4px]">
+                                                <img
+                                                    src={
+                                                        typeof project.image === "string"
+                                                            ? project.image
+                                                            : project.image.src
+                                                    }
+                                                    alt={project.imageAlt}
+                                                    width={
+                                                        typeof project.image === "string"
+                                                            ? undefined
+                                                            : project.image.width
+                                                    }
+                                                    height={
+                                                        typeof project.image === "string"
+                                                            ? undefined
+                                                            : project.image.height
+                                                    }
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    className="block w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div className="w-full aspect-[5/3] rounded-[4px] flex items-center justify-center bg-[var(--color-bg-card)] border border-[var(--color-border)] px-4 text-center">
+                                                <span
+                                                    className="text-[13px] tracking-tight"
+                                                    style={{ color: "var(--color-text-muted)" }}
+                                                >
+                                                    Screenshot pending — {project.title}
+                                                </span>
+                                            </div>
+                                        )}
                                     </a>
+
+                                    {/* Content */}
+                                    <div
+                                        className={`flex flex-col justify-between self-stretch py-1 ${
+                                            isReversed ? "md:order-1" : "md:order-2"
+                                        }`}
+                                    >
+                                        <div>
+                                            <p
+                                                className="text-[13px] tracking-tight font-light mb-1.5"
+                                                style={{ color: "var(--color-text-muted)" }}
+                                            >
+                                                {project.category}
+                                            </p>
+
+                                            <h3
+                                                className="text-[20px] sm:text-[22px] tracking-tight font-normal leading-snug mb-2.5"
+                                                style={{ color: "var(--color-text-primary)" }}
+                                            >
+                                                {project.title}
+                                            </h3>
+
+                                            <p
+                                                className="text-[15px] leading-[1.6] tracking-tight font-light"
+                                                style={{ color: "var(--color-text-secondary)" }}
+                                            >
+                                                {project.description}
+                                            </p>
+
+                                            {project.technologies.length > 0 && (
+                                                <p
+                                                    className="mt-3 text-[13px] leading-5 tracking-tight font-light"
+                                                    style={{ color: "var(--color-text-muted)" }}
+                                                >
+                                                    {project.technologies.join(" · ")}
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        <div className="flex items-center gap-5 mt-5">
+                                            <a
+                                                href={project.liveUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1 w-max text-[15px] tracking-tight font-normal group rounded-sm py-0.5 transition-opacity duration-200 hover:opacity-75"
+                                                style={{ color: "var(--color-text-primary)" }}
+                                            >
+                                                <span>Visit Website</span>
+                                                <ArrowUpRightIcon
+                                                    size={15}
+                                                    aria-hidden="true"
+                                                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                                />
+                                            </a>
+
+                                            {project.caseStudyUrl && (
+                                                <a
+                                                    href={project.caseStudyUrl}
+                                                    className="inline-flex items-center gap-1 w-max text-[14px] tracking-tight font-light group rounded-sm py-0.5 transition-colors duration-200 hover:text-[var(--color-text-primary)]"
+                                                    style={{ color: "var(--color-text-muted)" }}
+                                                >
+                                                    <span>Case Study</span>
+                                                </a>
+                                            )}
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </motion.div>
-                    ))}
+                            </motion.article>
+                        );
+                    })}
                 </div>
             </div>
         </section>

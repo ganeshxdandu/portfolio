@@ -1,39 +1,65 @@
 import "./globals.css";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Outfit } from "next/font/google";
+import { siteConfig } from "../config/site";
 
 const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ganesh Dandu - Web Designer & Developer",
-  description: "Freelance Web Designer & Developer crafting minimal, high-performance websites that help businesses stand out online.",
-  keywords: "Ganesh Dandu, Web Designer, Web Developer, Freelance Web Designer, Freelance Developer, React Developer, Next.js Developer, Portfolio",
-  authors: [{ name: "Ganesh Dandu" }],
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.meta.title,
+  description: siteConfig.meta.description,
+  keywords: [
+    "Ganesh Dandu",
+    "Frontend Developer",
+    "UI/UX Designer",
+    "React Developer",
+    "Next.js Developer",
+    "Hyderabad",
+    "Portfolio",
+  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
   robots: "index, follow",
   alternates: {
-    canonical: "https://ganeshx.in",
+    canonical: siteConfig.url,
   },
   openGraph: {
     type: "website",
-    url: "https://ganeshx.in",
-    title: "Ganesh Dandu — Web Designer & Developer",
-    description: "Freelance Web Designer & Developer crafting minimal, high-performance websites.",
-    images: [
-      {
-        url: "https://ganeshx.in/og-image.jpg",
-      },
-    ],
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: "en_IN",
+    title: siteConfig.meta.title,
+    description: siteConfig.meta.description,
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Ganesh Dandu — Web Designer & Developer",
-    description: "Freelance Web Designer & Developer crafting minimal, high-performance websites.",
-    images: ["https://ganeshx.in/og-image.jpg"],
+    card: "summary",
+    title: siteConfig.meta.title,
+    description: siteConfig.meta.description,
+    creator: "@ganeshxdandu",
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  jobTitle: siteConfig.title,
+  url: siteConfig.url,
+  email: siteConfig.links.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Hyderabad",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    siteConfig.links.github,
+    siteConfig.links.linkedin,
+    siteConfig.links.x,
+  ].filter(Boolean),
 };
 
 export default function RootLayout({
@@ -59,6 +85,12 @@ export default function RootLayout({
           href="/site-light.svg"
           type="image/svg+xml"
           media="(prefers-color-scheme: dark)"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd),
+          }}
         />
         <script
           dangerouslySetInnerHTML={{

@@ -6,6 +6,7 @@ import {
     useRef,
     useEffect,
 } from "react";
+import { MotionConfig } from "motion/react";
 import Lenis from "lenis";
 import About from "../components/About";
 import Contact from "../components/Contact";
@@ -13,6 +14,7 @@ import Hero from "../components/Hero";
 import Navbar from "../components/Navbar";
 import Projects from "../components/Projects";
 import Services from "../components/Services";
+import TechStack from "../components/TechStack";
 import Footer from "../components/Footer";
 import Questionnaire from "../components/Questionnaire";
 import { ThemeContext } from "../context/ThemeContext";
@@ -22,17 +24,17 @@ export default function Home() {
     const [isDark, setIsDark] = useState(false);
     const [view, setView] = useState("portfolio");
     const [mounted, setMounted] = useState(false);
-    const lenisRef = useRef<any>(null);
+    const lenisRef = useRef<Lenis | null>(null);
     const animRef = useRef<Animation | null>(null);
 
-    // Initial load state sync on mount to prevent SSR mismatch
+    // Sync client-only state (dark class & discovery hash) after hydration
     useEffect(() => {
         const hasDark = document.documentElement.classList.contains("dark");
         setIsDark(hasDark);
-        
+
         const currentView = window.location.hash === "#discovery" ? "discovery" : "portfolio";
         setView(currentView);
-        
+
         setMounted(true);
     }, []);
 
@@ -42,33 +44,27 @@ export default function Home() {
 
         const handleHashChange = () => {
             const nextView = window.location.hash === "#discovery" ? "discovery" : "portfolio";
-            
+            if (nextView === view) return;
+
+            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             const overlay = document.getElementById("theme-overlay");
-            if (!overlay) {
+            if (!overlay || prefersReduced) {
                 setView(nextView);
-                const html = document.documentElement;
-                if (isDark) {
-                    html.classList.add("dark");
-                } else {
-                    html.classList.remove("dark");
-                }
                 window.scrollTo({ top: 0, behavior: "instant" });
                 return;
             }
 
-            const FADE_IN = 400; // ms
-            const FADE_OUT = 600; // ms
+            const FADE_IN = 350;
+            const FADE_OUT = 500;
 
-            // Match old state background
             const currentDark = document.documentElement.classList.contains("dark");
-            const oldBg = currentDark ? "#0F0F0F" : "#F7F7F7";
-            const newBg = isDark ? "#0F0F0F" : "#F7F7F7";
+            const bg = currentDark ? "#0F0F0F" : "#F7F7F7";
 
             if (animRef.current) {
                 animRef.current.cancel();
             }
 
-            overlay.style.backgroundColor = oldBg;
+            overlay.style.backgroundColor = bg;
 
             const fadeIn = overlay.animate([{ opacity: 0 }, { opacity: 1 }], {
                 duration: FADE_IN,
@@ -77,57 +73,41 @@ export default function Home() {
             });
             animRef.current = fadeIn;
 
-            fadeIn.finished.then(() => {
-                setView(nextView);
+            fadeIn.finished
+                .then(() => {
+                    setView(nextView);
+                    window.scrollTo({ top: 0, behavior: "instant" });
 
-                const html = document.documentElement;
-                if (isDark) {
-                    html.classList.add("dark");
-                } else {
-                    html.classList.remove("dark");
-                }
+                    const fadeOut = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
+                        duration: FADE_OUT,
+                        easing: "ease-in-out",
+                        fill: "forwards",
+                    });
+                    animRef.current = fadeOut;
 
-                window.scrollTo({ top: 0, behavior: "instant" });
-                overlay.style.backgroundColor = newBg;
-
-                const fadeOut = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
-                    duration: FADE_OUT,
-                    easing: "ease-in-out",
-                    fill: "forwards",
-                });
-                animRef.current = fadeOut;
-
-                fadeOut.finished.then(() => {
+                    return fadeOut.finished;
+                })
+                .then(() => {
                     overlay.getAnimations().forEach((a) => a.cancel());
                     overlay.style.backgroundColor = "";
                     animRef.current = null;
-                });
-            });
+                })
+                .catch(() => {});
         };
         window.addEventListener("hashchange", handleHashChange);
         return () => window.removeEventListener("hashchange", handleHashChange);
-    }, [isDark, mounted]);
+    }, [mounted, view]);
 
-    /* ── Sync Theme Class ── */
+    /* ── Lenis smooth scroll (disabled for reduced motion) ── */
     useEffect(() => {
-        if (!mounted) return;
-        const html = document.documentElement;
-        if (isDark) {
-            html.classList.add("dark");
-        } else {
-            html.classList.remove("dark");
-        }
-    }, [isDark, mounted]);
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced) return;
 
-
-    /* ── Lenis smooth scroll ── */
-    useEffect(() => {
         const lenis = new Lenis({
-            duration: 1.4,
+            duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             smoothWheel: true,
-            smoothTouch: false,
-        } as any);
+        });
         lenisRef.current = lenis;
 
         let frameId: number;
@@ -145,9 +125,7 @@ export default function Home() {
     }, []);
 
     const toggleTheme = useCallback(() => {
-        const FADE_IN = 500; // ms
-        const FADE_OUT = 800; // ms
-
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const html = document.documentElement;
         const overlay = document.getElementById("theme-overlay");
         const nextDark = !isDark;
@@ -170,11 +148,12 @@ export default function Home() {
             animRef.current = null;
         }
 
-        if (overlay) {
-            /* Set solid background BEFORE fading in — so overlay is opaque */
+        if (overlay && !prefersReduced) {
+            const FADE_IN = 400;
+            const FADE_OUT = 650;
+
             overlay.style.backgroundColor = oldBg;
 
-            /* Phase 1 — fade overlay IN (opacity 0 → 1) */
             const fadeIn = overlay.animate([{ opacity: 0 }, { opacity: 1 }], {
                 duration: FADE_IN,
                 easing: "ease-in-out",
@@ -182,53 +161,64 @@ export default function Home() {
             });
             animRef.current = fadeIn;
 
-            fadeIn.finished.then(() => {
-                /* Overlay is 100% opaque — safe to flip */
-                applyFlip();
+            fadeIn.finished
+                .then(() => {
+                    applyFlip();
+                    overlay.style.backgroundColor = newBg;
 
-                /* Switch overlay to new bg colour (invisible — still fully opaque) */
-                overlay.style.backgroundColor = newBg;
+                    const fadeOut = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
+                        duration: FADE_OUT,
+                        easing: "ease-in-out",
+                        fill: "forwards",
+                    });
+                    animRef.current = fadeOut;
 
-                /* Phase 2 — fade overlay OUT (opacity 1 → 0) */
-                const fadeOut = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
-                    duration: FADE_OUT,
-                    easing: "ease-in-out",
-                    fill: "forwards",
-                });
-                animRef.current = fadeOut;
-
-                fadeOut.finished.then(() => {
+                    return fadeOut.finished;
+                })
+                .then(() => {
                     overlay.getAnimations().forEach((a) => a.cancel());
                     overlay.style.backgroundColor = "";
                     animRef.current = null;
-                });
-            });
+                })
+                .catch(() => {});
         } else {
             applyFlip();
         }
     }, [isDark]);
 
-    // Don't render layout until mounted to prevent hydration mismatches
-    if (!mounted) {
-        return null;
-    }
-
     return (
-        <ThemeContext.Provider value={{ isDark, toggleTheme, lenisRef }}>
-            <div id="theme-overlay" />
-            <Navbar view={view} />
-            {view === "discovery" ? (
-                <Questionnaire />
-            ) : (
-                <>
-                    <Hero />
-                    <About />
-                    <Services />
-                    <Projects />
-                    <Contact />
-                    <Footer />
-                </>
-            )}
-        </ThemeContext.Provider>
+        <MotionConfig reducedMotion="user">
+            <ThemeContext.Provider value={{ isDark, toggleTheme, lenisRef }}>
+                <div id="theme-overlay" aria-hidden="true" />
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-sm focus:text-[14px]"
+                    style={{
+                        backgroundColor: "var(--color-text-primary)",
+                        color: "var(--color-bg)",
+                    }}
+                >
+                    Skip to content
+                </a>
+                <Navbar view={view} />
+                {view === "discovery" ? (
+                    <main id="main-content">
+                        <Questionnaire />
+                    </main>
+                ) : (
+                    <>
+                        <main id="main-content">
+                            <Hero />
+                            <About />
+                            <Projects />
+                            <Services />
+                            <TechStack />
+                            <Contact />
+                        </main>
+                        <Footer />
+                    </>
+                )}
+            </ThemeContext.Provider>
+        </MotionConfig>
     );
 }

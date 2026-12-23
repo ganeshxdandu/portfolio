@@ -4,59 +4,48 @@ const About = () => {
     return (
         <section id="about" className="w-full scroll-mt-24">
             <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="max-w-150 mx-auto py-12 px-5 lg:px-0"
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                className="max-w-[680px] mx-auto py-12 px-5 lg:px-0"
             >
-                <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1, duration: 0.5 }}
-                    className="flex items-center gap-3 mb-6"
-                >
+                <div className="flex items-center gap-3 mb-6">
                     <div
                         className="h-5 w-px"
                         style={{ backgroundColor: "var(--color-border-md)" }}
+                        aria-hidden="true"
                     />
                     <h2
-                        className="text-2xl tracking-tighter"
+                        className="text-[26px] sm:text-[28px] leading-tight tracking-tighter"
                         style={{ color: "var(--color-text-primary)" }}
                     >
-                        For Context
+                        About Me
                     </h2>
-                </motion.div>
+                </div>
 
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2, duration: 0.8 }}
-                    className="space-y-6"
-                >
+                <div className="space-y-6">
                     <p
-                        className="text-[14px] leading-7 tracking-tight max-w-[65ch]"
+                        className="text-[16px] leading-[1.7] tracking-tight max-w-[65ch]"
                         style={{ color: "var(--color-text-secondary)" }}
                     >
-                        I started with coding. I liked building things and figuring out how they work. But over time, I became just as interested in how things look and feel. So I learned design too.
+                        I&apos;m Ganesh, a frontend developer and designer based in Hyderabad, India. I design and build websites and web applications, with a particular interest in how design and engineering come together.
                     </p>
 
                     <p
-                        className="text-[14px] leading-7 tracking-tight max-w-[65ch]"
+                        className="text-[16px] leading-[1.7] tracking-tight max-w-[65ch]"
                         style={{ color: "var(--color-text-secondary)" }}
                     >
-                        Now I do both design and development. I don't just want a website to work well. I want it to look good, feel right, and represent the business properly.
+                        Through freelancing, I&apos;ve worked directly with businesses across healthcare, aesthetics and pharmaceuticals, taking projects from initial conversations and design explorations to development, deployment and ongoing improvements.
                     </p>
 
                     <p
-                        className="text-[14px] leading-7 tracking-tight max-w-[65ch]"
+                        className="text-[16px] leading-[1.7] tracking-tight max-w-[65ch]"
                         style={{ color: "var(--color-text-secondary)" }}
                     >
-                        I take the time to understand what you need, design the website from scratch, and pay attention to the small details. From the layout and fonts to the animations and code, I care about every part of what I build.
+                        Working across both design and development has shaped how I approach building for the web. I care about typography, spacing and interactions as much as I care about component structure, performance and maintainability.
                     </p>
-                </motion.div>
+                </div>
             </motion.div>
         </section>
     );

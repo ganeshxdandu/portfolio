@@ -1,128 +1,80 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
-
-const thoughts = [
-    "Good design feels inevitable.",
-    "Simple is difficult.",
-    "Details build trust.",
-    "Every pixel has a purpose.",
-    "Clarity beats complexity.",
-];
+import { footerLinks, siteConfig } from "../config/site";
 
 const Footer = () => {
-    const [currentThought, setCurrentThought] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentThought((prev) =>
-                prev === thoughts.length - 1 ? 0 : prev + 1,
-            );
-        }, 5000);
-        return () => clearInterval(interval);
-    }, []);
+    const year = new Date().getFullYear();
 
     return (
         <footer className="w-full">
-            <div className="max-w-150 mx-auto px-5 lg:px-0 pt-12 pb-8">
+            <div className="max-w-[680px] mx-auto px-5 lg:px-0 pt-12 pb-8">
                 {/* Divider */}
                 <div
                     className="w-full h-px mb-12"
                     style={{ backgroundColor: "var(--color-border)" }}
+                    aria-hidden="true"
                 />
 
                 {/* Top */}
-                <div className="flex flex-col lg:flex-row justify-between gap-12">
+                <div className="flex flex-col sm:flex-row justify-between gap-10">
                     {/* Left */}
-                    <div className="max-w-[420px]">
-                        <h2
-                            className="text-[28px] tracking-[-0.08em] mb-2"
+                    <div className="max-w-[440px]">
+                        <p
+                            className="text-[28px] leading-none tracking-[-0.08em] mb-3"
                             style={{ color: "var(--color-text-primary)" }}
+                            aria-hidden="true"
                         >
-                            GD
-                        </h2>
+                            {siteConfig.brandMark}
+                        </p>
 
                         <p
-                            className="text-[14px] tracking-tight leading-4 font-light"
+                            className="text-[15px] tracking-tight leading-[1.6] font-light"
                             style={{ color: "var(--color-text-secondary)" }}
                         >
-                            Designer &amp; Developer crafting minimal websites
-                            with intention.
+                            {siteConfig.footer.description}
                         </p>
 
                         {/* Availability */}
-                        <div className="flex items-center gap-2 mt-6">
-                            <motion.div
-                                animate={{
-                                    scale: [1, 1.2, 1],
-                                    opacity: [1, 0.6, 1],
-                                }}
-                                transition={{ duration: 2, repeat: Infinity }}
-                                className="h-2 w-2 rounded-full"
-                                style={{
-                                    backgroundColor: "var(--color-green)",
-                                }}
-                            />
+                        <div className="flex items-center gap-2 mt-5">
+                            <span className="relative flex h-2 w-2" aria-hidden="true">
+                                <span
+                                    className="relative inline-flex h-2 w-2 rounded-full"
+                                    style={{ backgroundColor: "var(--color-green)" }}
+                                />
+                            </span>
                             <p
-                                className="text-[13px] tracking-tight font-light"
+                                className="text-[14px] tracking-tight font-light"
                                 style={{ color: "var(--color-text-muted)" }}
                             >
-                                Available for Projects
+                                {siteConfig.availability}
                             </p>
                         </div>
                     </div>
 
                     {/* Right – Social Links */}
-                    <div className="space-y-4">
-                        {[
-                            { label: "X", href: "https://x.com/ganeshxdandu" },
-                            { label: "LinkedIn", href: "https://linkedin.in/" },
-                            {
-                                label: "Email",
-                                href: "mailto:ganeshdandu.co@gmail.com",
-                            },
-                        ].map((item) => (
-                            <motion.a
-                                key={item.label}
-                                href={item.href}
-                                whileHover={{ x: 2 }}
-                                transition={{ duration: 0.2 }}
-                                className="flex items-center gap-1 w-max text-[14px] tracking-tight font-light group"
-                                style={{ color: "var(--color-text-primary)" }}
-                                target="_blank"
-                            >
-                                {item.label}
-                                <ArrowUpRightIcon
-                                    size={14}
-                                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                />
-                            </motion.a>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Current Thought */}
-                <div className="mt-16">
-                    <p
-                        className="text-[12px] tracking-tight font-light mb-2"
-                        style={{ color: "var(--color-text-subtle)" }}
-                    >
-                        Current Thought
-                    </p>
-
-                    <AnimatePresence mode="wait">
-                        <motion.p
-                            key={currentThought}
-                            initial={{ opacity: 0, y: 6 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -6 }}
-                            transition={{ duration: 0.3 }}
-                            className="text-[15px] tracking-tight font-normal"
-                            style={{ color: "var(--color-text-primary)" }}
-                        >
-                            "{thoughts[currentThought]}"
-                        </motion.p>
-                    </AnimatePresence>
+                    {footerLinks.length > 0 && (
+                        <nav aria-label="Social links" className="flex flex-col gap-3">
+                            {footerLinks.map((item) => (
+                                <motion.a
+                                    key={item.id}
+                                    href={item.href}
+                                    whileHover={{ x: 2 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="flex items-center gap-1 w-max text-[15px] tracking-tight font-light group py-0.5 rounded-sm"
+                                    style={{ color: "var(--color-text-primary)" }}
+                                    target={item.external ? "_blank" : undefined}
+                                    rel={item.external ? "noopener noreferrer" : undefined}
+                                >
+                                    <span>{item.label}</span>
+                                    <ArrowUpRightIcon
+                                        size={14}
+                                        aria-hidden="true"
+                                        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    />
+                                </motion.a>
+                            ))}
+                        </nav>
+                    )}
                 </div>
 
                 {/* Bottom */}
@@ -131,17 +83,17 @@ const Footer = () => {
                     style={{ borderColor: "var(--color-border)" }}
                 >
                     <p
-                        className="text-[13px] tracking-tight font-light"
-                        style={{ color: "var(--color-text-subtle)" }}
+                        className="text-[14px] tracking-tight font-light"
+                        style={{ color: "var(--color-text-muted)" }}
                     >
-                        © 2026 Ganesh Dandu
+                        © {year} {siteConfig.name}
                     </p>
 
                     <p
-                        className="text-[13px] tracking-tight font-light"
-                        style={{ color: "var(--color-text-subtle)" }}
+                        className="text-[14px] tracking-tight font-light"
+                        style={{ color: "var(--color-text-muted)" }}
                     >
-                        Made with curiosity.
+                        {siteConfig.location}
                     </p>
                 </div>
             </div>

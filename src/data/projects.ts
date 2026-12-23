@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import eastAriseImage from "../assets/projects/eastarise-aesthetics.webp";
 import briphaImage from "../assets/projects/bripha.webp";
 import lunaImage from "../assets/projects/22-luna-clinic.webp";
+import aesthelloImage from "../assets/projects/aesthello-clinic.webp";
 
 export interface ProjectItem {
     id: string;
@@ -61,5 +62,18 @@ export const projects: ProjectItem[] = [
         image: lunaImage,
         imageAlt: "Homepage preview of the 22 LUNA Clinic website",
         backgroundColor: "#C8BEB0",
+    },
+    {
+        id: "aesthello-clinic",
+        title: "Aesthello Clinic",
+        category: "Healthcare · Aesthetics",
+        description:
+            "Designed and developed a website for an aesthetic and dermatology clinic, presenting skin, hair and aesthetic treatments with clear navigation and consultation booking.",
+        role: "Design & Development",
+        technologies: [],
+        liveUrl: "https://aesthello.vercel.app/",
+        image: aesthelloImage,
+        imageAlt: "Homepage preview of the Aesthello Clinic website",
+        backgroundColor: "#3C2D23",
     },
 ];

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: siteConfig.meta.title,
     description: siteConfig.meta.description,
-    creator: "@ganeshxdandu",
+    creator: "@byganeshh",
   },
 };
 

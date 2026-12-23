@@ -29,7 +29,7 @@ export const siteConfig = {
     links: {
         github: "https://github.com/ganeshxdandu",
         linkedin: "https://www.linkedin.com/in/byganesh/",
-        x: "https://x.com/ganeshxdandu",
+        x: "https://x.com/byganeshh",
         resume: "",
         email: "mailto:ganeshdandu.co@gmail.com",
     },
